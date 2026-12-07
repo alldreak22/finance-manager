@@ -1,14 +1,24 @@
 package com.finance.finance_manager.objects;
 
-import org.springframework.data.annotation.Id;
+import jakarta.persistence.*;
 
+@Entity
+@Table(name = "bankAccount")
 public class BankAccount {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column
     private String name;
+
+    @Column(unique = true)
     private String account_number;
-    private AccountHolder person;
+
+    @ManyToOne
+    @JoinColumn(name = "account_holder_id")
+    private AccountHolder accountHolder;
 
     public Long getId() {
         return id;
@@ -34,11 +44,11 @@ public class BankAccount {
         this.account_number = account_number;
     }
 
-    public AccountHolder getPerson() {
-        return person;
+    public AccountHolder getAccountHolder() {
+        return accountHolder;
     }
 
-    public void setPerson(AccountHolder person) {
-        this.person = person;
+    public void setAccountHolder(AccountHolder accountHolder) {
+        this.accountHolder = accountHolder;
     }
 }

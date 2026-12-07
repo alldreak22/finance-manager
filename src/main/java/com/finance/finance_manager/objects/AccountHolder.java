@@ -1,15 +1,26 @@
 package com.finance.finance_manager.objects;
 
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import org.hibernate.validator.constraints.br.CPF;
 
+@Entity
+@Table(name = "accountHolder")
 public class AccountHolder {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column
     private String name;
+
     @CPF
+    @Column
     private String cpf;
+
     @Email
+    @Column
     private String email;
 
     public Long getId() {
