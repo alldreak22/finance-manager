@@ -1,6 +1,6 @@
 package com.finance.finance_manager.objects;
 
-import com.finance.finance_manager.dto.BankAccountRequestDTO;
+import com.finance.finance_manager.dto.request.BankAccountRequestDTO;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -68,7 +68,7 @@ public class BankAccount {
     }
 
     public static @NonNull BankAccount fromResquest(BankAccountRequestDTO request) {
-        return new BankAccount(request.name(), request.account_number(), request.accountHolder());
+        return new BankAccount(request.name(), request.account_number(), AccountHolder.fromResquest(request.accountHolder()));
     }
 
 }

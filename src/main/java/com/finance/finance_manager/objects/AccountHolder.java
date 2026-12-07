@@ -1,6 +1,7 @@
 package com.finance.finance_manager.objects;
 
-import com.finance.finance_manager.dto.BankAccountRequestDTO;
+import com.finance.finance_manager.dto.request.AccountHolderRequestDTO;
+import com.finance.finance_manager.dto.request.BankAccountRequestDTO;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -68,5 +69,9 @@ public class AccountHolder {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public static @NonNull AccountHolder fromResquest(AccountHolderRequestDTO request) {
+        return new AccountHolder(request.name(), request.cpf(), request.email());
     }
 }
