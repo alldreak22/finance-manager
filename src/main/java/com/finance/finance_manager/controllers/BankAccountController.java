@@ -1,8 +1,11 @@
 package com.finance.finance_manager.controllers;
 
+import com.finance.finance_manager.dto.BankAccountRequestDTO;
+import com.finance.finance_manager.dto.BankAccountResponseDTO;
 import com.finance.finance_manager.objects.BankAccount;
 import com.finance.finance_manager.services.BankService;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,13 +17,13 @@ public class BankAccountController {
     private BankService registerService;
 
     @GetMapping("/{id}")
-    public BankAccount getBankAccount(@PathVariable Long id, HttpServletResponse response) {
-        return new BankAccount();
+    public BankAccountResponseDTO getBankAccount(@PathVariable Long id, HttpServletResponse response) {
+        return new BankAccountResponseDTO();
     }
 
     @PostMapping
-    public BankAccount registerBankAccount(@RequestBody BankAccount bankAccount) {
-        return bankAccount;
+    public BankAccountResponseDTO registerBankAccount(@Valid  @RequestBody BankAccountRequestDTO bankAccount) {
+        return registerService.registerBankAccount(bankAccount);
     }
 
     @PutMapping("/{id}")

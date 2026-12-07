@@ -1,8 +1,12 @@
 package com.finance.finance_manager.objects;
 
+import com.finance.finance_manager.dto.BankAccountRequestDTO;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.hibernate.validator.constraints.br.CPF;
+import org.jspecify.annotations.NonNull;
 
 @Entity
 @Table(name = "accountHolder")
@@ -13,15 +17,26 @@ public class AccountHolder {
     private Long id;
 
     @Column
+    @NotBlank
     private String name;
 
     @CPF
     @Column
+    @NotNull
     private String cpf;
 
     @Email
     @Column
+    @NotNull
     private String email;
+
+    public AccountHolder() {}
+
+    public AccountHolder(String name, String cpf, String email) {
+        this.name = name;
+        this.cpf = cpf;
+        this.email = email;
+    }
 
     public Long getId() {
         return id;
